@@ -1,0 +1,9 @@
+{
+  "name": "skill-map",
+  "account_id": "48309f2de63a11c772d55cdbcf9d6650",
+  "compatibility_date": "2026-07-15",
+  "assets": { "directory": "./public" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "chaehyun.im/skill-map*", "zone_name": "chaehyun.im" }]
+}
