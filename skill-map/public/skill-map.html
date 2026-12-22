@@ -151,7 +151,7 @@ function draw(k){
  });
  box={w:Math.max(...Object.values(P).map(p=>p.R))+26,h:Math.max(...Object.values(P).map(p=>p.B))+28};
  html+=`<svg width="${box.w}" height="${box.h}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><defs><marker id="${mk}" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="currentColor" stroke="none"/></marker></defs>${paths}</svg>`;
- html+=v.n.map(n=>{const p=P[n[0]],go=n[3]==='skill'&&V[n[4]]&&n[4]!==k,t=go?'button':'div';return `<${t} class="n ${n[3]}${n[6]?' wide':''}"${go?` data-go="${n[4]}"`:''} style="left:${p.L}px;top:${p.T}px;width:${p.w}px"><b>${esc(n[4])}</b>${n[5]?`<small>${esc(n[5]).replace(/ ·/g,'\u00a0·')}</small>`:''}</${t}>`}).join('');
+ html+=v.n.map(n=>{const p=P[n[0]],go=n[3]==='skill'&&V[n[4]]&&n[4]!==k,t=go?'button':'div';return `<${t} class="n ${n[3]}${n[6]?' wide':''}"${go?` data-go="${n[4]}"`:''} style="left:${p.L}px;top:${p.T}px;width:${p.w}px"><b>${esc(n[4]).replace(/^([a-z]+-)([a-z]+-[a-z]+)$/,'$1<wbr><span style="white-space:nowrap">$2</span>')}</b>${n[5]?`<small>${esc(n[5]).replace(/ ·/g,'\u00a0·')}</small>`:''}</${t}>`}).join('');
  world.innerHTML=html+labs;
  if(modal){const T=root.querySelector('.info');T.innerHTML=`<h1 id="dlg-t">${v.t||k}</h1><span>${v.d}</span>`}
  const kinds=new Set(v.n.flatMap(n=>n[3]?n[3].split(' '):['']));
